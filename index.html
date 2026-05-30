@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FF6B35">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="今晚吃啥">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.svg">
+
+  <!-- 微信分享优化 -->
+  <meta property="og:title" content="今晚吃啥 · 时令晚餐选择器">
+  <meta property="og:description" content="把晚餐难题交给代码——随机、时令、节日三种推荐模式，告别选择困难">
+  <meta property="og:image" content="icons/icon-512.svg">
+  <meta property="og:type" content="website">
+
+  <title>今晚吃啥 · 时令晚餐选择器</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 标题区 -->
+  <div class="title">🍜 今晚吃啥</div>
+  <div class="subtitle">时令推荐 · 告别纠结</div>
+
+  <!-- 模式切换标签 -->
+  <div class="mode-tabs" id="modeTabs"></div>
+
+  <!-- 子标签（季节/节日） -->
+  <div class="sub-tab-wrap" id="subTabWrap" style="display:none;">
+    <div class="sub-tabs" id="subTabs"></div>
+  </div>
+
+  <!-- 结果展示区 -->
+  <div class="result-card" id="resultCard">
+    <div class="result-text" id="resultText">???</div>
+    <span class="result-tag" id="resultTag"></span>
+    <div class="combo-result" id="comboResult">
+      <div class="combo-title" id="comboTitle"></div>
+      <div id="comboList"></div>
+    </div>
+  </div>
+
+  <!-- 操作按钮 -->
+  <button class="action-btn" id="actionBtn">🎲 随机选一个</button>
+
+  <!-- 历史记录 -->
+  <div class="history" id="historyText" style="display:none;">
+    上次吃的是：<span class="dish-name" id="historyDish"></span>
+  </div>
+
+  <!-- 页脚 -->
+  <div class="footer">时令晚餐选择器 V2.0 · PWA</div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    AppUI.init();
+
+    // 注册 Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+  });
+</script>
+</body>
+</html>
